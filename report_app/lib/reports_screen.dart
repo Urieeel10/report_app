@@ -29,11 +29,11 @@ class ReportsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: const [
                       Text(
-                        'Ana Garcia',
+                        'Uriel Ramirez',
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        'Centro de la ciudad• Hace 2 horas',
+                        'Lejos, muy lejos • Hace 2 horas',
                         style: TextStyle(fontSize: 14, color: Colors.grey),
                       ),
                     ],
@@ -79,7 +79,7 @@ class ReportsScreen extends StatelessWidget {
                   ElevatedButton.icon(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Me gusta presionado')),
+                        const SnackBar(content: Text('Te gustó')),
                       );
                     },
                     icon: const Icon(Icons.thumb_up),
@@ -93,7 +93,7 @@ class ReportsScreen extends StatelessWidget {
                   ElevatedButton.icon(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Comentar presionado')),
+                        const SnackBar(content: Text('Comentar')),
                       );
                     },
                     icon: const Icon(Icons.comment),
@@ -107,7 +107,7 @@ class ReportsScreen extends StatelessWidget {
                   ElevatedButton.icon(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Compartir presionado')),
+                        const SnackBar(content: Text('Compartir')),
                       );
                     },
                     icon: const Icon(Icons.share),
