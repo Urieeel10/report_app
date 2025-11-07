@@ -8,23 +8,11 @@ class MenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userData = UserManager.getUserData();
-
-    // Verificamos si hay datos antes de usarlos
-    if (userData == null) {
-      return const Scaffold(
-        body: Center(
-          child: Text(
-            'No hay datos de usuario disponibles',
-            style: TextStyle(fontSize: 18, color: Colors.red),
-          ),
-        ),
-      );
-    }
+    final userData = UserManager.getUserData()!; 
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Menú Principal'),
+        title: const Text('Menu Principal'),
         backgroundColor: const Color.fromARGB(255, 141, 43, 43),
         foregroundColor: Colors.white,
       ),
@@ -53,7 +41,30 @@ class MenuScreen extends StatelessWidget {
                   ),
                 );
               },
+             style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 141, 43, 43),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+              ),
               child: const Text('Ver Datos'),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ReportsScreen(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: const Color.fromARGB(255, 141, 43, 43),
+                side: const BorderSide(color: Color.fromARGB(255, 21, 49, 142)),
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+              ),
+              child: const Text('Ver Reportes'),
             ),
           ],
         ),

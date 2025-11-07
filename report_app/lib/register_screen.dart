@@ -18,13 +18,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
 
-  // validar email 
+  //Validar email 
   bool _isValidEmail(String email) {
     final emailRegExp = RegExp(r'^[^@]+@[^@]+\.[^@]+$');
     return emailRegExp.hasMatch(email);
   }
 
-  //  validar telefonoo
+  //Validar telefonoo
   bool _isValidPhone(String phone) {
     final phoneRegExp = RegExp(r'^\d{10}$');
     return phoneRegExp.hasMatch(phone);
@@ -57,14 +57,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               CustomInput(
                 labelText: 'Nombre',
-                prefixIcon: Icons.person,
                 controller: _nameController,
               ),
               const SizedBox(height: 16),
 
               CustomInput(
                 labelText: 'Email',
-                prefixIcon: Icons.email,
                 keyboardType: TextInputType.emailAddress,
                 controller: _emailController,
               ),
@@ -72,7 +70,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               CustomInput(
                 labelText: 'Telefono',
-                prefixIcon: Icons.phone,
                 keyboardType: TextInputType.phone,
                 controller: _phoneController,
               ),
@@ -80,15 +77,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               CustomInput(
                 labelText: 'Contraseña',
-                prefixIcon: Icons.lock,
                 obscureText: true,
                 controller: _passwordController,
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 16),
 
               CustomInput(
                 labelText: 'Confirmar Contraseña',
-                prefixIcon: Icons.lock,
                 obscureText: true,
                 controller: _confirmPasswordController,
               ),
@@ -119,7 +114,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   if (!_isValidPhone(phone)) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Numero de telefono invalido (Solo 10 digitos)')),
+                      const SnackBar(content: Text('Numero de telefono invalido (debe ser 10 digitos numericos)')),
                     );
                     return;
                   }
@@ -145,7 +140,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   );
                 },
-                colorFondo: const Color.fromARGB(255, 141, 43, 43),
+                colorFondo: Color.fromRGBO(255, 141, 43, 43),
                 colorTexto: Colors.white,
                 paddingHorizontal: 28,
                 paddingVertical: 12,
@@ -158,8 +153,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Navigator.pop(context);
                 },
                 colorFondo: Colors.white,
-                colorTexto: const Color.fromARGB(255, 141, 43, 43),
-                colorBorde: const Color.fromARGB(255, 141, 43, 43),
+                colorTexto: Color.fromRGBO(255, 141, 43, 43),
+                colorBorde: Color.fromRGBO(255, 141, 43, 43),
                 paddingHorizontal: 40,
                 paddingVertical: 10,
               ),
@@ -169,4 +164,4 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ),
     );
   }
-}
+} 

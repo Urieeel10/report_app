@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'custom_button.dart'; 
+import 'custom_button.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
+import 'reports_screen.dart'; 
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
@@ -14,11 +15,17 @@ class MainScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              "Bienvenido(a)",
+              "Hello",
               style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            // login
+            const Text(
+              "Welcome to Little Drop",
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 30),
+
+            // Botón Login
             BotonPersonalizado(
               texto: 'Login',
               onPressed: () {
@@ -36,7 +43,7 @@ class MainScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // Sign Up
+            // Botón Sign Up
             BotonPersonalizado(
               texto: 'Sign Up',
               onPressed: () {
